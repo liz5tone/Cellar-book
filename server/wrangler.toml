@@ -6,3 +6,6 @@ compatibility_date = "2026-11-01"
 binding = "DB"
 database_name = "cellar-book-share-db"
 database_id = "6ee823b8-677f-4653-ab6d-6edf47533e6a"
+
+[ai]
+binding = "AI"

@@ -39,6 +39,7 @@ export default {
 async function route(req, env, json) {
   const url = new URL(req.url);
   const parts = url.pathname.split("/").filter(Boolean); // api, journals, :id, wines, :wid
+  if (parts[0] === "api" && parts[1] === "label" && req.method === "POST") return readLabel(req, env, json);
   if (parts[0] !== "api" || parts[1] !== "journals") return json({ ok: true, app: "Cellar Book shared journals" });
   const db = env.DB;
   const now = Date.now();
@@ -62,7 +63,7 @@ async function route(req, env, json) {
   if (!j || !key || !(await sameHash(await sha256(key), j.key_hash)))
     return json({ error: "This shared journal link doesn't work any more." }, 404);
 
-  // Read the journal (everything, or only what changed since `since`).
+  // Read the journal (everything, or only what changed since "since").
   if (parts.length === 3 && req.method === "GET") {
     const since = Math.max(0, Number(url.searchParams.get("since")) || 0);
     const rows = await db
@@ -154,4 +155,90 @@ async function sameHash(a, b) {
   let r = 0;
   for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return r === 0;
+}
+
+// ---------- reading a wine label from a photo (Cloudflare Workers AI) ----------
+// The phone sends a small JPEG of the label; a vision model returns the wine's details as JSON.
+// Nothing is stored except a daily count per caller, which keeps the free AI allowance from being used up.
+const LABEL_MODELS = ["@cf/mistralai/mistral-small-3.1-24b-instruct", "@cf/meta/llama-4-scout-17b-16e-instruct"];
+const LABEL_MAX_BYTES = 1_400_000; // the data: URL of the photo
+const LABEL_PER_DAY_EACH = 60; // per phone (by IP address)
+const LABEL_PER_DAY_ALL = 800; // for everyone together
+const LABEL_PROMPT =
+  'You read wine labels. Look at the photo and reply with JSON only, no other text: ' +
+  '{"name":"the wine\'s name as people say it (cuvée or appellation), without the producer when possible",' +
+  '"producer":"winery, domaine or château","vintage":"4-digit year, NV, or empty",' +
+  '"type":"one of red, white, rose, sparkling, dessert, orange, green (only for Vinho Verde), na (non-alcoholic)",' +
+  '"grape":"grape varieties, comma separated","region":"wine region or appellation","country":"country in English",' +
+  '"pairings":["3 to 5 short dishes this wine goes well with"],"isWine":true}. ' +
+  'Use empty strings for anything you cannot read or reasonably infer. Infer type, grape and country from the appellation when the label does not say. ' +
+  'If the photo is not a wine, beer or drink label, return {"isWine":false}.';
+
+async function readLabel(req, env, json) {
+  if (!env.AI) return json({ error: "Label reading isn't switched on." }, 503);
+  const text = await req.text();
+  if (text.length > LABEL_MAX_BYTES) return json({ error: "That photo is too large." }, 413);
+  const body = safeParse(text);
+  const image = body && typeof body.image === "string" ? body.image : "";
+  if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(image)) return json({ error: "Please send a photo." }, 400);
+
+  const db = env.DB;
+  const day = new Date().toISOString().slice(0, 10);
+  const who = (await sha256((req.headers.get("CF-Connecting-IP") || "?") + day)).slice(0, 24);
+  await db.prepare("CREATE TABLE IF NOT EXISTS label_use (day TEXT NOT NULL, who TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, who))").run();
+  const mine = await db.prepare("SELECT n FROM label_use WHERE day=? AND who=?").bind(day, who).first();
+  const all = await db.prepare("SELECT COALESCE(SUM(n),0) AS n FROM label_use WHERE day=?").bind(day).first();
+  if ((mine && mine.n >= LABEL_PER_DAY_EACH) || (all && all.n >= LABEL_PER_DAY_ALL))
+    return json({ error: "Label reading is resting for today. Please type the details in." }, 429);
+  await db
+    .prepare("INSERT INTO label_use(day,who,n) VALUES(?,?,1) ON CONFLICT(day,who) DO UPDATE SET n=n+1")
+    .bind(day, who)
+    .run();
+
+  for (const model of LABEL_MODELS) {
+    try {
+      const r = await env.AI.run(model, {
+        messages: [{ role: "user", content: [{ type: "text", text: LABEL_PROMPT }, { type: "image_url", image_url: { url: image } }] }],
+        max_tokens: 500,
+        temperature: 0.1,
+      });
+      const out = r && (r.response || (r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content));
+      const wine = parseWineJson(typeof out === "string" ? out : JSON.stringify(out || ""));
+      if (wine) return json(wine);
+    } catch (e) {
+      // try the next model
+    }
+  }
+  return json({ error: "Couldn't read that label. Try again with the label filling the photo." }, 422);
+}
+
+function parseWineJson(s) {
+  const m = String(s).match(/\{[\s\S]*\}/);
+  if (!m) return null;
+  const o = safeParse(m[0]);
+  if (!o || typeof o !== "object") return null;
+  if (o.isWine === false) return { isWine: false };
+  const str = (v, n) => String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, n);
+  const TYPES = ["red", "white", "rose", "sparkling", "dessert", "orange", "green", "na"];
+  let type = str(o.type, 20).toLowerCase().replace("é", "e");
+  if (!TYPES.includes(type)) type = "";
+  let vintage = str(o.vintage, 4);
+  if (!/^(\d{4}|NV)$/i.test(vintage)) vintage = "";
+  const pairings = (Array.isArray(o.pairings) ? o.pairings : [])
+    .map((p) => str(p, 40))
+    .filter(Boolean)
+    .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
+    .slice(0, 5);
+  const wine = {
+    isWine: true,
+    name: str(o.name, 120),
+    producer: str(o.producer, 120),
+    vintage,
+    type,
+    grape: str(o.grape, 120).replace(/\s+[-–]\s+|\s*·\s*/g, ", "),
+    region: str(o.region, 80),
+    country: str(o.country, 60),
+    pairings,
+  };
+  return wine.name || wine.producer || wine.region ? wine : null;
 }

@@ -4,10 +4,13 @@ A private wine journal for family and friends.
 
 **Open it:** https://liz5tone.github.io/Cellar-book/
 
-- Log bottles with photos, ratings, critic scores, pairings and where you bought them.
+- **Snap a label** (the camera button) and Cellar Book reads the wine's name, producer, vintage, grape, region and country for you. Check it, add a rating, save.
+- **Pairings are worked out for you** from the label, the grape and the style. On the Pairings tab, pick what you're eating and see which of your wines (and which bottles to buy) go with it.
+- See where your wines come from on a clear map. Nearby pins group together, and tapping a group zooms in.
 - Every wine page takes on its region's colors and scenery.
 - Browse bottles that Costco, Trader Joe's, Total Wine and Whole Foods regularly carry.
-- See your regions on a zoomable world map.
+
+Label photos are read by the Cellar Book server (`server/`) using Cloudflare Workers AI. The photo is used only to read the label and isn't stored there. The small copy you keep stays in your journal.
 
 ## Journals and sharing
 

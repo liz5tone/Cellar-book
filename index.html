@@ -230,7 +230,7 @@ form{display:flex;flex-direction:column;gap:16px}
 .f input,.f select,.f textarea,.crow input,.crow select{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--card);width:100%;min-width:0;font-size:16px}
 .f input:focus,.f select:focus,.f textarea:focus,.crow input:focus,.crow select:focus{border-color:var(--ink);outline:0}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-@media (max-width:420px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:420px){.grid2{grid-template-columns:minmax(0,1fr)}.grid2.keep{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.grid2.keep.pv{grid-template-columns:minmax(0,1fr) 92px}}
 .types{display:flex;flex-wrap:wrap;gap:8px}
 .types .chip{height:34px;padding:0 12px}
 .pchips{display:flex;flex-wrap:wrap;gap:6px}
@@ -312,6 +312,87 @@ form{display:flex;flex-direction:column;gap:16px}
 .toast{position:fixed;left:16px;right:16px;margin:0 auto;width:max-content;max-width:calc(100% - 32px);bottom:calc(92px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-weight:500;font-size:14px;text-align:center;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.show{opacity:1}
 
+
+/* ---------- snap-first redesign ---------- */
+:root{--sea:#E4ECF0;--land:#FBF9F4;--land-mine:#EFE3C8;--border:#D5CDBE}
+.vh{position:absolute!important;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
+.sep{margin:0 6px;opacity:.5}
+/* wine cards: calm, the photo or a bottle in its region's colour does the talking */
+.card.wcard{flex-direction:row;align-items:center;gap:14px;padding:12px 14px 12px 12px}
+.wcard .thumb{width:54px;height:72px;border-radius:10px}
+.wcard .card-body{padding-top:0;gap:3px}
+.wcard .meta{display:flex;align-items:center;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wcard .meta .dot{margin-right:6px}
+.wcard .prod{display:block;overflow:hidden;text-overflow:ellipsis}
+.card h3 .vin{font-weight:400;color:var(--muted)}
+/* empty journal */
+.welcome-ic{width:72px;height:72px;margin:0 auto 18px;border-radius:50%;background:var(--card);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;color:var(--gold-deep)}
+.welcome-ic svg{width:34px;height:34px}
+.btn.big{font-size:17px;padding:15px 28px;border-radius:999px;cursor:pointer}
+.welcome-alt{margin:14px 0 0!important}
+/* add sheet */
+.snap{display:flex;align-items:center;gap:16px;padding:22px 18px;border-radius:20px;background:var(--ink);color:#fff;cursor:pointer;box-shadow:0 10px 26px rgba(22,19,15,.18)}
+.snap:active{transform:scale(.99)}
+.snap-ic{width:58px;height:58px;border-radius:50%;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.snap-ic svg{width:30px;height:30px}
+.snap-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.snap-txt b{font-family:var(--f-display);font-weight:400;font-size:28px;line-height:1}
+.snap-txt small{color:#CFC7BA;font-size:14px}
+.snap-alt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.snap-alt .btn{justify-content:center;text-align:center;cursor:pointer}
+/* the form's photo strip and label reading */
+.fphoto{display:flex;gap:14px;align-items:center;margin:0 0 16px;min-width:0}
+.fphoto img{width:84px;height:112px;object-fit:cover;border-radius:12px;box-shadow:var(--shadow);flex:0 0 auto;background:var(--fill)}
+.fph-side{display:flex;flex-direction:column;gap:10px;min-width:0;flex:1}
+.fph-btns{display:flex;gap:16px}
+.fph-btns .link{cursor:pointer}
+.fphoto.none{margin-bottom:12px}
+.fph-add{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border:1.5px dashed var(--line);border-radius:14px;color:var(--soft);font-weight:500;cursor:pointer}
+.fph-add svg{width:22px;height:22px;color:var(--gold-deep)}
+.scan{font-size:14px;line-height:1.35;border-radius:12px;padding:10px 12px}
+.scan.reading{background:var(--fill);color:var(--soft);display:flex;align-items:center;gap:10px}
+.scan.ok{background:#EAF3E6;color:#2F5A24}
+.scan.fail{background:#FBEDEA;color:#8A2A1E}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--gold-deep);animation:spin .8s linear infinite;flex:0 0 auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:2.4s}}
+.ftypes{margin-bottom:0}
+.fmore{margin-top:6px}
+/* pairings */
+.pairs{display:flex;flex-wrap:wrap;gap:6px}
+.pair{display:inline-flex;align-items:center;gap:5px;background:var(--fill);font-size:13px;border-radius:999px;padding:5px 11px}
+.meta.auto{margin:6px 0 0}
+.lead{margin:-6px 0 14px;color:var(--soft);font-size:16px}
+.foodgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.food{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px 10px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:12.5px;font-weight:500;color:var(--soft);text-align:center;line-height:1.15;min-width:0}
+.food .fe{font-size:24px;line-height:1}
+.food[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pres{scroll-margin-top:12px}
+.pres .h4{margin-top:22px}
+/* regions: light flat map + country list */
+.map-card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;margin:0 0 16px}
+.map-box{line-height:0;min-height:200px;position:relative}
+.map-back{position:absolute;left:10px;top:10px;line-height:1.2;border:0;border-radius:999px;background:rgba(255,255,255,.95);box-shadow:var(--shadow);font-weight:600;font-size:13px;padding:8px 13px;color:var(--ink)}
+.fmap{display:block;width:100%;height:auto}
+.mlabel{font:600 12px var(--f-body);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.mcount{font:700 11px var(--f-body);fill:#fff;pointer-events:none}
+.mpin{cursor:pointer;outline:none}
+.mpin:focus-visible circle:nth-child(2){stroke:var(--ink)}
+.map-hint{margin:0;padding:10px 14px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);line-height:1.3}
+.map-loading{color:var(--muted);text-align:center;padding:90px 16px;margin:0;font-size:13px;line-height:1.4}
+.clist{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.crow2{display:flex;align-items:center;gap:12px;width:100%;min-width:0;border:0;border-top:1px solid var(--line);background:transparent;padding:13px 16px;text-align:left}
+.crow2:first-child{border-top:0}
+.cflag{font-size:24px;line-height:1;flex:0 0 auto}
+.ctext{display:flex;flex-direction:column;min-width:0;flex:1}
+.ctext b{font-weight:600;font-size:15.5px}
+.ctext small{color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cavg{font-size:13px;color:var(--gold-deep);white-space:nowrap}
+.crow2 .count{min-width:26px;height:26px;border-radius:13px;background:var(--fill);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;padding:0 7px}
+/* detail: slimmer scenery, the fun stays here */
+.th-band,.th-band svg{height:64px}
+.dphoto{width:76px;height:100px;object-fit:cover;border-radius:12px;box-shadow:var(--shadow);flex:0 0 auto}
+
 /* unused older pieces kept harmless */
 .stats{display:none}.lines,.bar,.meander{display:none}
 </style>
@@ -341,7 +422,7 @@ form{display:flex;flex-direction:column;gap:16px}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8l-1 7a3 3 0 0 1-6 0z"/><path d="M12 12v8M8 22h8"/></svg>Journal</button>
     <button class="navbtn" data-nav="regions">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Regions</button>
-    <button class="add" id="addBtn" aria-label="Add a wine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button class="add" id="addBtn" aria-label="Add a wine: snap the label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></svg></button>
     <button class="navbtn" data-nav="shop">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Shop</button>
     <button class="navbtn" data-nav="pairings">
@@ -454,7 +535,54 @@ const loadedFonts=new Set();
 function loadFont(t){if(!t.font||loadedFonts.has(t.font))return;loadedFonts.add(t.font);const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?"+t.font+"&display=swap";document.head.appendChild(l)}
 function themeVars(t){return ["bg","hbg","hink","accent","accentInk","pairBg","pairInk","star"].map(k=>"--th-"+k+":"+t[k]).join(";")}
 
-const state={wines:[],loaded:false,view:"journal",type:"all",q:"",sort:"recent",region:null,pairing:null};
+/* ---------- countries & flags ---------- */
+var ISO={france:"FR",italy:"IT",italia:"IT",spain:"ES",espana:"ES",portugal:"PT",greece:"GR",germany:"DE",deutschland:"DE",austria:"AT",osterreich:"AT",usa:"US","united states":"US","united states of america":"US",us:"US",america:"US",argentina:"AR",chile:"CL",australia:"AU","new zealand":"NZ","south africa":"ZA",israel:"IL",lebanon:"LB",georgia:"GE",hungary:"HU",croatia:"HR",slovenia:"SI",uruguay:"UY",mexico:"MX",canada:"CA",england:"GB","united kingdom":"GB",uk:"GB",wales:"GB",scotland:"GB",switzerland:"CH",cyprus:"CY",turkey:"TR",romania:"RO",bulgaria:"BG",moldova:"MD",serbia:"RS",brazil:"BR",china:"CN",japan:"JP",armenia:"AM",morocco:"MA",luxembourg:"LU",czechia:"CZ","czech republic":"CZ",slovakia:"SK",india:"IN",peru:"PE",macedonia:"MK","north macedonia":"MK",montenegro:"ME",ukraine:"UA",belgium:"BE",netherlands:"NL",denmark:"DK",sweden:"SE",poland:"PL",ireland:"IE",tunisia:"TN",bolivia:"BO",slovakia:"SK"};
+function flag(country){const c=ISO[normTxt(country).trim()];if(!c)return "";return String.fromCodePoint(...[...c].map(ch=>127397+ch.charCodeAt(0)))}
+function placeLine(w){const reg=w.region&&w.region!==TYPE_LABEL[w.type]&&normTxt(w.region)!==normTxt(w.country)?w.region:"";const f=flag(w.country);return (f?f+" ":"")+[reg,reg&&f?"":w.country].filter(Boolean).join(", ")}
+
+/* ---------- food pairings, worked out from the wine itself ---------- */
+var FOODS=[["beef","Steak & beef","🥩"],["lamb","Lamb","🍖"],["pork","Pork","🥓"],["chicken","Chicken & turkey","🍗"],["fish","Fish","🐟"],["shellfish","Shellfish & sushi","🦪"],["pasta","Pasta","🍝"],["pizza","Pizza","🍕"],["bbq","BBQ & burgers","🍔"],["spicy","Spicy & takeout","🌶️"],["veg","Salads & veggies","🥗"],["mushroom","Mushrooms","🍄"],["cheese","Cheese","🧀"],["charcuterie","Charcuterie","🥖"],["brunch","Brunch","🍳"],["dessert","Dessert","🍰"],["aperitif","Before dinner","🫒"]].map(a=>({k:a[0],l:a[1],e:a[2]}));
+var FOOD_BY=Object.fromEntries(FOODS.map(f=>[f.k,f]));
+var FOOD_WORDS=[["beef",/steak|beef|brisket|short rib|prime rib|veal|venison|game|filet/],["lamb",/lamb|mutton|moussaka/],["pork",/pork|ham|sausage|bacon|chop/],["chicken",/chicken|poultry|duck|turkey|roast bird|quail/],["fish",/fish|salmon|tuna|cod|halibut|sea bass|trout|sole|branzino/],["shellfish",/oyster|shrimp|prawn|lobster|crab|mussel|clam|scallop|seafood|shellfish|sushi|sashimi|ceviche/],["pasta",/pasta|spaghetti|lasagn|risotto|ravioli|gnocchi|bolognese|tomato sauce/],["pizza",/pizza|flatbread/],["bbq",/bbq|barbecue|burger|grill|ribs|smoked/],["spicy",/spic|curry|thai|indian|asian|szechuan|sichuan|chinese|takeout|mexican|tacos|chili/],["veg",/salad|vegetable|veggie|vegetarian|asparagus|greens|vegan/],["mushroom",/mushroom|truffle|porcini/],["cheese",/cheese|brie|cheddar|parmesan|parmigiano|pecorino|manchego|goat|camembert|gouda|roquefort|blue/],["charcuterie",/charcuterie|salami|prosciutto|jamon|cured meat|antipast|tapas|olive/],["brunch",/brunch|egg|omelet|quiche|smoked salmon/],["dessert",/dessert|cake|chocolate|tart|pie|fruit|creme|pastry|foie gras/],["aperitif",/aperitif|apéritif|appetizer|canape|snack|nuts|on its own|celebrat/]];
+function foodKeysOf(txt){const t=normTxt(txt);return FOOD_WORDS.filter(x=>x[1].test(t)).map(x=>x[0])}
+// [colour, pattern, foods best-first]
+var GRAPE_RULES=[
+  ["red",/cabernet|bordeaux|medoc|pauillac|margaux|saint-julien|meritage|malbec|syrah|shiraz|tannat|aglianico|nebbiolo|barolo|barbaresco|brunello|amarone|ribera|priorat|douro|touriga|saperavi|petite sirah|mourvedre|bandol|cahors|super tuscan/,["beef","lamb","bbq","cheese"]],
+  ["red",/pinot noir|pinot nero|spatburgunder|bourgogne|burgundy|beaujolais|gamay|cote de nuits|volnay|willamette|carneros/,["mushroom","chicken","fish","pork","charcuterie"]],
+  ["red",/sangiovese|chianti|montepulciano|barbera|dolcetto|nero d.avola|valpolicella|toscana|rosso|lambrusco|susumaniello|corvina|negroamaro/,["pasta","pizza","charcuterie","beef"]],
+  ["red",/tempranillo|rioja|garnacha|grenache|cotes du rhone|rhone|chateauneuf|gigondas|carignan|carinena|cannonau|monastrell|mencia|cinsault|red blend/,["lamb","pork","charcuterie","bbq"]],
+  ["red",/zinfandel|primitivo|pinotage|carmenere/,["bbq","pizza","spicy","beef"]],
+  ["red",/merlot|saint-emilion|pomerol|cabernet franc|chinon|blaufrankisch|xinomavro|agiorgitiko|kadarka|plavac/,["chicken","pork","pasta","beef","mushroom"]],
+  ["white",/sauvignon blanc|sancerre|pouilly|vinho verde|albari|alvarinho|picpoul|muscadet|verdejo|assyrtiko|gruner|vermentino|txakoli|melon|loureiro|godello|bordeaux blanc|entre-deux-mers/,["shellfish","fish","veg","cheese","aperitif"]],
+  ["white",/chablis/,["shellfish","fish","chicken"]],
+  ["white",/chardonnay|meursault|puligny|white burgundy|bourgogne blanc|macon|pouilly-fuisse|viura|white rioja/,["chicken","fish","mushroom","pasta","shellfish"]],
+  ["white",/riesling|gewurz|chenin|vouvray|viognier|torrontes|muscat|moscato|furmint|kerner|silvaner/,["spicy","pork","chicken","cheese"]],
+  ["white",/pinot grigio|pinot gris|soave|garganega|trebbiano|verdicchio|fiano|greco|falanghina|pecorino|arneis|cortese|gavi|friulano|glera/,["fish","veg","pasta","aperitif","chicken"]],
+  ["orange",/./,["spicy","veg","cheese","charcuterie"]]
+];
+var TYPE_FOODS={red:["beef","pasta","cheese","lamb"],white:["fish","chicken","veg","shellfish"],green:["shellfish","fish","aperitif","veg"],rose:["veg","aperitif","fish","spicy","brunch"],sparkling:["aperitif","shellfish","brunch","cheese","spicy"],dessert:["dessert","cheese"],orange:["spicy","veg","cheese","charcuterie"],na:["brunch","spicy","veg","aperitif"]};
+function foodScores(w){
+  const s={},add=(k,v)=>{s[k]=(s[k]||0)+v};
+  const txt=normTxt([w.grape,w.name,w.region].join(" "));
+  const colour=w.type==="green"||w.type==="white"?"white":w.type;
+  let hit=false;
+  GRAPE_RULES.forEach(r=>{if(r[0]===colour&&r[1].test(txt)){hit=true;r[2].forEach((k,i)=>add(k,3-i*.35))}});
+  (TYPE_FOODS[w.type]||TYPE_FOODS.red).forEach((k,i)=>add(k,(hit?1:2.6)-i*.3));
+  (w.pairings||[]).forEach(p=>foodKeysOf(p).forEach(k=>add(k,3)));
+  return s;
+}
+function suggestFoods(w,n){const s=foodScores(w);return Object.keys(s).sort((a,b)=>s[b]-s[a]).slice(0,n||4)}
+// What a wine goes with, in words: the dishes read off its label, or the foods worked out from it.
+function pairList(w){
+  const own=(w.pairings||[]).slice(0,5).map(p=>{const k=foodKeysOf(p)[0];return {k,l:p,e:k?FOOD_BY[k].e:"🍽️"}});
+  if(own.length>=3)return own;
+  const have=new Set(own.map(o=>o.k).filter(Boolean));
+  return own.concat(suggestFoods(w,6).filter(k=>!have.has(k)).map(k=>FOOD_BY[k])).slice(0,4);
+}
+function pairChips(w){return '<div class="pairs">'+pairList(w).map(f=>'<span class="pair"><span aria-hidden="true">'+f.e+"</span> "+esc(f.l)+"</span>").join("")+"</div>"}
+
+
+const state={food:null,ctry:null,wines:[],loaded:false,view:"journal",type:"all",q:"",sort:"recent",region:null,pairing:null};
 const store={mode:"local",col:null,unsub:null};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -462,7 +590,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 /* ---------- journals ---------- */
 // Several journals can live on one phone. "main" is the original private journal.
 // A shared journal is also kept on the sharing server so everyone with its link sees the same wines.
-const SHARE_API=""; // the shared-journal server, e.g. "https://cellar-book-share.example.workers.dev" (see server/README.md)
+const SHARE_API="https://cellar-book-share.lizstone.workers.dev"; // the shared-journal server, e.g. "https://cellar-book-share.example.workers.dev" (see server/README.md)
 const APP_URL="https://liz5tone.github.io/Cellar-book/";
 const JR_KEY="cellarbook-journals-v1",CUR_KEY="cellarbook-current-v1";
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -619,7 +747,7 @@ function switchJournal(id){
   if(store.unsub){try{store.unsub()}catch(e){}store.unsub=null}
   store.mode="local";
   J.cur=j;lsSet(CUR_KEY,j.id);
-  state.wines=readLocal();state.region=null;state.pairing=null;state.themeKey=null;state.q="";state.type="all";
+  state.wines=readLocal();state.region=null;state.ctry=null;state.themeKey=null;state.q="";state.type="all";
   showJournalBar();setSync(j.gone?"Shared link no longer works":syncLabel());
   if(state.view!=="journal")state.view="journal";
   render();window.scrollTo(0,0);
@@ -814,120 +942,77 @@ function createGlass(el,o){
 }
 function initGlass(){GL=createGlass(document.getElementById("glass"),{w:96,h:132,nudge:true});if(GL)GL.set(state.type)}
 
-/* ---------- zoomable world map of your regions (d3-geo) ---------- */
+/* ---------- a clear, flat map of where your wines come from (d3-geo, SVG) ---------- */
 var COORD={sardinia:[40.1,9],corsica:[42.1,9.1],israel:[32.8,35.3],virginia:[38,-78.5],napa:[38.5,-122.3],provence:[43.5,6],champagne:[49,4],spain:[42.4,-2.6],portugal:[41.2,-7.7],italy:[43.3,11.3],germany:[49.9,7],andes:[-33,-68.8],france:[44.8,-.6],aegean:[36.4,25.4],sicily:[37.7,15],australia:[-34.5,138.9],newzealand:[-41.5,173.9],southafrica:[-33.9,18.9],georgia:[41.9,45.8],hungary:[48.1,21.4],lebanon:[33.8,35.9],newyork:[42.6,-76.9],pnw:[45.3,-123.1],canada:[43.1,-79.2],adriatic:[43.2,16.6],uruguay:[-34.6,-56],mexico:[32.1,-116.6],england:[50.9,-.3]};
-var THEME_COUNTRY={sardinia:"Italy",corsica:"France",israel:"Israel",virginia:"United States of America",napa:"United States of America",provence:"France",champagne:"France",spain:"Spain",portugal:"Portugal",italy:"Italy",germany:"Germany",andes:"Argentina",france:"France",aegean:"Greece",sicily:"Italy",australia:"Australia",newzealand:"New Zealand",southafrica:"South Africa",georgia:"Georgia",hungary:"Hungary",lebanon:"Lebanon",newyork:"United States of America",pnw:"United States of America",canada:"Canada",adriatic:["Croatia","Slovenia"],uruguay:"Uruguay",mexico:"Mexico",england:"United Kingdom"};
-var MAP=null,MAPLIB=null,GEO={};
+var MAPLIB=null,GEO={};
 function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
-function mapLibs(){if(!MAPLIB)MAPLIB=Promise.all([window.d3?0:loadScript("https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"),window.topojson?0:loadScript("https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js")]).then(()=>fetch("geo/countries-110m.json")).then(r=>r.json()).then(t=>{GEO.lo=prep(t)});return MAPLIB}
+function mapLibs(){if(!MAPLIB)MAPLIB=Promise.all([window.d3?0:loadScript("https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"),window.topojson?0:loadScript("https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js")]).then(()=>fetch("geo/countries-110m.json")).then(r=>r.json()).then(t=>{GEO.lo=prep(t)});MAPLIB.catch(()=>{MAPLIB=null});return MAPLIB}
 function prep(t){return {countries:topojson.feature(t,t.objects.countries).features,borders:topojson.mesh(t,t.objects.countries,(a,b)=>a!==b),land:topojson.feature(t,t.objects.land||t.objects.countries)}}
-function loadHi(){if(!GEO.hiP)GEO.hiP=fetch("geo/countries-50m.json").then(r=>r.json()).then(t=>{GEO.hi=prep(t);MAP&&MAP.draw()}).catch(()=>{});return GEO.hiP}
-function createMap(){
-  const wrap=document.createElement("div");wrap.className="map-wrap";
-  const cv=document.createElement("canvas");cv.setAttribute("aria-label","World map of the regions in your journal");cv.setAttribute("role","img");
-  const labels=document.createElement("div");labels.className="globe-labels";
-  const ctrls=document.createElement("div");ctrls.className="map-ctrls";
-  ctrls.innerHTML='<button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="globe" aria-label="Show whole globe"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button>';
-  const bar=document.createElement("div");bar.className="map-bar";
-  wrap.append(cv,labels,ctrls,bar);
-  const ctx=cv.getContext("2d");
-  let W=360,H=340,dpr=Math.min(window.devicePixelRatio||1,2.5);
-  const proj=d3.geoOrthographic().clipAngle(90).precision(.3);
-  const path=d3.geoPath(proj,ctx);
-  const grat=d3.geoGraticule10();
-  let rot=[0,-30],k=1,pins=[],fills={},sel=null,onPick=null,anim=0,interacting=false;
-  const base=()=>Math.min(W,H)/2-14;
-  function setSize(w){W=Math.max(260,Math.min(w,760));H=Math.round(Math.min(420,W*.95));cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+"px";cv.style.height=H+"px";wrap.style.height=H+"px";draw()}
-  function draw(){
-    proj.translate([W/2,H/2]).scale(base()*k).rotate(rot);
-    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
-    const g=(k>=2.6&&GEO.hi&&!interacting)?GEO.hi:GEO.lo;if(!g)return;
-    if(k>=2.6&&!GEO.hi)loadHi();
-    // sphere with soft light
-    const r=base()*k,cx=W/2,cy=H/2;
-    const grd=ctx.createRadialGradient(cx-r*.35,cy-r*.4,r*.1,cx,cy,r);grd.addColorStop(0,"#1E2A3B");grd.addColorStop(1,"#0C1119");
-    ctx.beginPath();path({type:"Sphere"});ctx.fillStyle=grd;ctx.fill();
-    ctx.beginPath();path(grat);ctx.strokeStyle="rgba(255,255,255,.07)";ctx.lineWidth=1;ctx.stroke();
-    // land
-    ctx.beginPath();g.countries.forEach(f=>path(f));ctx.fillStyle="#3A3934";ctx.fill();
-    // countries you drink from
-    g.countries.forEach(f=>{const c=fills[f.properties.name];if(!c)return;ctx.beginPath();path(f);ctx.fillStyle=c;ctx.globalAlpha=.85;ctx.fill();ctx.globalAlpha=1});
-    ctx.beginPath();path(g.borders);ctx.strokeStyle=k>=2?"rgba(255,255,255,.35)":"rgba(255,255,255,.16)";ctx.lineWidth=k>=4?1:.6;ctx.stroke();
-    // rim light
-    ctx.beginPath();path({type:"Sphere"});ctx.strokeStyle="rgba(203,176,122,.55)";ctx.lineWidth=1.2;ctx.stroke();
-    // country names when zoomed in
-    if(k>=3){ctx.font="600 10.5px Archivo, Helvetica, Arial, sans-serif";ctx.textAlign="center";ctx.fillStyle="rgba(255,255,255,.72)";
-      const shown=[];g.countries.forEach(f=>{const a=d3.geoArea(f);if(a*k*k<.0009)return;const c=d3.geoCentroid(f);if(d3.geoDistance(c,[-rot[0],-rot[1]])>1.35)return;const p=proj(c);if(!p||p[0]<20||p[0]>W-20||p[1]<14||p[1]>H-14)return;if(shown.some(q=>Math.abs(q[0]-p[0])<70&&Math.abs(q[1]-p[1])<16))return;shown.push(p);ctx.fillText(f.properties.name.toUpperCase(),p[0],p[1])})}
-    // pins
-    const placed=[];
-    pins.map(p=>{const vis=d3.geoDistance([p.lon,p.lat],[-rot[0],-rot[1]])<Math.PI/2-.05;const xy=proj([p.lon,p.lat]);return {p,vis,xy}}).sort((a,b)=>(b.xy?b.xy[1]:0)-(a.xy?a.xy[1]:0)).forEach(o=>{
-      const p=o.p;if(!o.vis||!o.xy){p.el.style.opacity=0;p.el.style.pointerEvents="none";p.el.tabIndex=-1;return}
-      const [x,y]=o.xy,rad=5+Math.min(p.count,8)*1.2;
-      ctx.beginPath();ctx.arc(x,y,rad+5,0,Math.PI*2);ctx.fillStyle="rgba(255,255,255,.18)";ctx.fill();
-      ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fillStyle=p.color;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle="#FFFFFF";ctx.stroke();
-      if(sel===p.key){ctx.beginPath();ctx.arc(x,y,rad+10,0,Math.PI*2);ctx.strokeStyle=p.color;ctx.lineWidth=2;ctx.stroke()}
-      let ly=y-rad-8;const w=p.el.offsetWidth||90;let kk=0,hit=true;const b0=ly;
-      while(hit&&kk<12){ly=kk===0?b0:b0+(kk%2?1:-1)*Math.ceil(kk/2)*24+(kk%2?rad*2+24:0);hit=ly<26||ly>H-6||placed.some(r=>Math.abs(r.x-x)<(r.w+w)/2+4&&Math.abs(r.y-ly)<22);kk++}
-      placed.push({x,y:ly,w});
-      p.el.style.transform="translate("+Math.round(x)+"px,"+Math.round(ly)+"px) translate(-50%,-100%)";p.el.style.opacity=1;p.el.style.pointerEvents="auto";p.el.tabIndex=0;
-    });
-    const s=pins.find(p=>p.key===sel);
-    bar.innerHTML=s?'<span><b>'+esc(s.label)+"</b> · "+s.count+" wine"+(s.count>1?"s":"")+'</span><button type="button" class="map-see">See wines</button>':'<span>Drag to spin · pinch or + to zoom · tap a region</span>';
-    const sb=bar.querySelector(".map-see");if(sb)sb.onclick=()=>onPick&&onPick(s);
-  }
-  function fly(toRot,toK,ms){
-    cancelAnimationFrame(anim);const r0=rot.slice(),k0=k,t0=performance.now();
-    const still=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if(still){rot=toRot;k=toK;draw();return}
-    let dl=toRot[0]-r0[0];dl=((dl+540)%360)-180;
-    const step=now=>{const u=Math.min(1,(now-t0)/ms),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;rot=[r0[0]+dl*e,r0[1]+(toRot[1]-r0[1])*e];k=Math.exp(Math.log(k0)+(Math.log(toK)-Math.log(k0))*e);interacting=u<1;draw();if(u<1)anim=requestAnimationFrame(step)};
-    anim=requestAnimationFrame(step);
-  }
-  function setPins(list,pick,colors){
-    onPick=pick;fills=colors;labels.innerHTML="";
-    pins=list.map(p=>{const b=document.createElement("button");b.type="button";b.className="globe-label";b.style.setProperty("--c",p.color);b.style.setProperty("--k",p.ink||"#FFFFFF");b.textContent=p.label+" · "+p.count;
-      b.onclick=()=>{sel=p.key;fly([-p.lon,-p.lat],Math.max(k,6),900)};labels.appendChild(b);return Object.assign({},p,{el:b})});
-    // frame all pins
-    if(list.length){
-      const pts={type:"MultiPoint",coordinates:list.map(p=>[p.lon,p.lat])};const c=d3.geoCentroid(pts);
-      let far=0;list.forEach(p=>{far=Math.max(far,d3.geoDistance(c,[p.lon,p.lat]))});
-      rot=[-c[0],-c[1]];k=Math.max(1,Math.min(6,.75/Math.max(.12,Math.sin(Math.min(far,1.4)))));
-      if(list.length===1)k=3.2;
-    }
-    draw();
-  }
-  // gestures
-  const pts=new Map();let lastDist=0,lastMid=null,moved=false;
-  cv.style.touchAction="none";
-  cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=false;cancelAnimationFrame(anim);interacting=true});
-  cv.addEventListener("pointermove",e=>{
-    if(!pts.has(e.pointerId))return;const prev=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
-    if(pts.size===1){const dx=e.clientX-prev[0],dy=e.clientY-prev[1];if(Math.abs(dx)+Math.abs(dy)>1)moved=true;const f=.25/k;rot=[rot[0]+dx*f*1.6,Math.max(-85,Math.min(85,rot[1]-dy*f*1.6))];draw()}
-    else if(pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(lastDist){k=Math.max(1,Math.min(40,k*d/lastDist));moved=true;draw()}lastDist=d}
+function loadHi(){if(!GEO.hiP)GEO.hiP=fetch("geo/countries-50m.json").then(r=>r.json()).then(t=>{GEO.hi=prep(t)});return GEO.hiP}
+const TOPO_NAME={US:"united states of america",GB:"united kingdom",CZ:"czechia",MK:"macedonia"};
+function geoCountry(g,country){const n=normTxt(country).trim();if(!n)return null;const iso=ISO[n];const want=(iso&&TOPO_NAME[iso])||n;return g.countries.find(f=>normTxt(f.properties.name)===want)||null}
+// One pin per region style we know (Tuscany, Napa…) or else per country.
+function mapPins(){
+  const groups={};
+  source().forEach(w=>{
+    const t=(w.theme&&THEME_BY_KEY[w.theme])||autoTheme(w);
+    if(t&&COORD[t.key]){const g=groups["t:"+t.key]=groups["t:"+t.key]||{id:"t:"+t.key,theme:t.key,label:t.label,color:t.hbg==="#111111"?"#B8922E":t.hbg,lat:COORD[t.key][0],lon:COORD[t.key][1],count:0,countries:new Set()};g.count++;if(w.country)g.countries.add(w.country);return}
+    const c=(w.country||"").trim();if(!c)return;
+    const k="c:"+normTxt(c);const g=groups[k]=groups[k]||{id:k,country:c,label:c,color:(t||DEFAULT_THEME).hbg,count:0,countries:new Set([c])};g.count++;
   });
-  const end=e=>{pts.delete(e.pointerId);if(pts.size<2)lastDist=0;if(!pts.size){interacting=false;draw()}};
-  cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
-  cv.addEventListener("wheel",e=>{e.preventDefault();k=Math.max(1,Math.min(40,k*Math.exp(-e.deltaY*.0015)));draw()},{passive:false});
-  cv.addEventListener("dblclick",()=>fly(rot.slice(),Math.min(40,k*2),400));
-  ctrls.onclick=e=>{const z=e.target.closest("[data-z]");if(!z)return;const m=z.dataset.z;if(m==="globe"){sel=null;fly(rot.slice(),1,700)}else fly(rot.slice(),Math.max(1,Math.min(40,m==="in"?k*1.8:k/1.8)),350)};
-  return {wrap,setSize,setPins,draw};
+  return Object.values(groups).sort((a,b)=>b.count-a.count);
 }
+function drawFlatMap(box,focus){
+  const g0=GEO.lo;if(!g0||!box.isConnected)return;
+  if(focus!==undefined)box._focus=focus;focus=box._focus||null;
+  let all=mapPins().map(p=>{if(p.lat==null){const f=geoCountry(g0,p.country);if(!f)return null;const c=bigCentroid(f);p.lon=c[0];p.lat=c[1]}return p}).filter(Boolean);
+  let pins=focus?all.filter(p=>focus.includes(p.id)):all;if(!pins.length){pins=all;focus=box._focus=null}
+  const W=Math.max(280,Math.round(box.clientWidth)),H=Math.round(Math.max(230,Math.min(400,W*.68)));
+  // Frame the pins, with a little room around each so one pin isn't zoomed in too far.
+  const pts=[];pins.forEach(p=>{const d=pins.length===1?9:4;[[-1.4,-1],[1.4,-1],[1.4,1],[-1.4,1]].forEach(s=>pts.push([p.lon+s[0]*d,Math.max(-70,Math.min(72,p.lat+s[1]*d))]))});
+  if(!pts.length)pts.push([-150,-50],[170,70]);
+  const lons=pts.map(p=>p[0]),span=Math.max(...lons)-Math.min(...lons);
+  const proj=(span>160?d3.geoNaturalEarth1():d3.geoMercator()).fitExtent([[30,40],[W-30,H-30]],{type:"MultiPoint",coordinates:pts});
+  proj.clipExtent([[0,0],[W,H]]);
+  const fine=span<70;if(fine&&!GEO.hi){loadHi().then(()=>drawFlatMap(box)).catch(()=>{})}
+  const g=fine&&GEO.hi?GEO.hi:g0;
+  const path=d3.geoPath(proj);
+  const mine=new Set();pins.forEach(p=>p.countries.forEach(c=>{const f=geoCountry(g,c);if(f)mine.add(f)}));
+  // Pins that would sit on top of each other become one cluster; tapping it zooms in.
+  const pos=pins.map(p=>{const xy=proj([p.lon,p.lat]);return xy?{p,x:xy[0],y:xy[1]}:null}).filter(o=>o&&o.x>=0&&o.x<=W&&o.y>=0&&o.y<=H).sort((a,b)=>b.p.count-a.p.count);
+  const items=[];
+  pos.forEach(o=>{const near=items.find(c=>Math.hypot(c.x-o.x,c.y-o.y)<30);if(near){near.members.push(o.p);near.count+=o.p.count}else items.push({x:o.x,y:o.y,members:[o.p],count:o.p.count,color:o.p.color})});
+  items.forEach(c=>{c.id=c.members.map(m=>m.id).join("|");c.label=c.members.length===1?c.members[0].label:c.members.length===2?c.members[0].label+" & "+c.members[1].label:c.members[0].label+" +"+(c.members.length-1);if(c.members.length>1)c.color="#16130F"});
+  let s='<svg class="fmap" viewBox="0 0 '+W+" "+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="Map of where your wines come from">';
+  s+='<rect width="'+W+'" height="'+H+'" fill="var(--sea)"/>';
+  s+='<path d="'+(path(g.land)||"")+'" fill="var(--land)"/>';
+  mine.forEach(f=>{s+='<path d="'+(path(f)||"")+'" fill="var(--land-mine)"/>'});
+  s+='<path d="'+(path(g.borders)||"")+'" fill="none" stroke="var(--border)" stroke-width="'+(fine?1:.7)+'"/>';
+  const rad=c=>c.count>9?14:12;
+  const placed=items.map(c=>({x0:c.x-rad(c)-2,x1:c.x+rad(c)+2,y0:c.y-rad(c)-2,y1:c.y+rad(c)+2}));
+  let pinsSvg="",labelsSvg="";
+  items.forEach(c=>{const r=rad(c),lw=c.label.length*6.5+6;
+    for(const t of [[r+5,4,"start"],[-(r+5),4,"end"],[0,-(r+8),"middle"],[0,r+16,"middle"]]){let x0=t[2]==="start"?c.x+t[0]:t[2]==="end"?c.x+t[0]-lw:c.x-lw/2;const ly=c.y+t[1];
+      if(t[2]==="middle")x0=Math.max(4,Math.min(W-4-lw,x0));const bx={x0,x1:x0+lw,y0:ly-12,y1:ly+4};
+      if(bx.x0<2||bx.x1>W-2||bx.y0<2||bx.y1>H-2)continue;if(placed.some(q=>bx.x0<q.x1&&bx.x1>q.x0&&bx.y0<q.y1&&bx.y1>q.y0))continue;placed.push(bx);labelsSvg+='<text class="mlabel" x="'+(x0+3).toFixed(1)+'" y="'+ly.toFixed(1)+'">'+esc(c.label)+"</text>";break}
+    pinsSvg+='<g class="mpin" data-pin="'+esc(c.id)+'" role="button" tabindex="0" aria-label="'+esc(c.label+", "+c.count+" wine"+(c.count>1?"s":"")+(c.members.length>1?", tap to zoom in":""))+'"><circle cx="'+c.x.toFixed(1)+'" cy="'+c.y.toFixed(1)+'" r="'+(r+10)+'" fill="transparent"/><circle cx="'+c.x.toFixed(1)+'" cy="'+c.y.toFixed(1)+'" r="'+r+'" fill="'+c.color+'" stroke="#fff" stroke-width="2.5"/><text x="'+c.x.toFixed(1)+'" y="'+(c.y+4).toFixed(1)+'" text-anchor="middle" class="mcount">'+c.count+"</text></g>"});
+  s+=pinsSvg+labelsSvg+"</svg>";
+  box.innerHTML=s+(focus?'<button type="button" class="map-back" id="mapBack">← All regions</button>':"");
+  const back=$("#mapBack");if(back)back.onclick=()=>drawFlatMap(box,null);
+  const hint=$("#mapHint");if(hint)hint.textContent=items.some(c=>c.members.length>1)?"Tap a pin to see its wines, or a dark pin to zoom in":"Tap a pin to see those wines";
+  box.querySelectorAll("[data-pin]").forEach(el=>{const c=items.find(q=>q.id===el.dataset.pin);const act=()=>{
+      if(c.members.length>1){drawFlatMap(box,c.members.map(m=>m.id));return}
+      const p=c.members[0];if(p.theme){state.themeKey=p.theme;state.ctry=null}else{state.ctry=p.country;state.themeKey=null}state.region=null;state.type="all";state.q="";go("journal")};
+    el.addEventListener("click",act);el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();act()}})});
+}
+// The centre of a country's largest piece (so France isn't pulled toward French Guiana).
+function bigCentroid(f){if(f.geometry.type!=="MultiPolygon")return d3.geoCentroid(f);let best=null,ba=-1;f.geometry.coordinates.forEach(c=>{const poly={type:"Polygon",coordinates:c};const a=d3.geoArea(poly);if(a>ba){ba=a;best=poly}});return d3.geoCentroid(best)}
 function mountMap(){
   if(state.view!=="regions")return;
-  const box=$("#globeBox");if(!box)return;
-  const groups={},fills={};
-  source().forEach(w=>{const t=(w.theme&&THEME_BY_KEY[w.theme])||autoTheme(w);if(!t||!COORD[t.key])return;const col=t.key==="champagne"?t.hink:t.hbg;(groups[t.key]=groups[t.key]||{label:t.label,key:t.key,color:col,ink:t.key==="champagne"?"#111111":t.hink,lat:COORD[t.key][0],lon:COORD[t.key][1],count:0}).count++});
-  const list=Object.values(groups).sort((a,b)=>b.count-a.count);
-  list.slice().reverse().forEach(g=>{[].concat(THEME_COUNTRY[g.key]||[]).forEach(c=>{fills[c]=g.color})});
-  box.insertAdjacentHTML("afterbegin",'<p class="map-loading">Loading map…</p>');
-  mapLibs().then(()=>{
-    if(state.view!=="regions"||!box.isConnected)return;
-    if(!MAP)MAP=createMap();
-    const ld=box.querySelector(".map-loading");ld&&ld.remove();
-    box.prepend(MAP.wrap);MAP.setSize(box.clientWidth);
-    MAP.setPins(list,p=>{state.themeKey=p.key;state.region=null;state.pairing=null;state.type="all";state.q="";go("journal")},fills);
-  }).catch(()=>{const ld=box.querySelector(".map-loading");if(ld)ld.textContent="The map couldn't load. Check your connection and reopen Regions."});
+  const box=$("#mapBox");if(!box)return;
+  mapLibs().then(()=>{if(state.view==="regions")drawFlatMap(box)}).catch(()=>{if(box.isConnected)box.innerHTML='<p class="map-loading">The map needs a connection. Your regions are listed below.</p>'});
 }
+var mapResizeT=0;window.addEventListener("resize",()=>{clearTimeout(mapResizeT);mapResizeT=setTimeout(()=>{const b=$("#mapBox");if(b&&GEO.lo)drawFlatMap(b)},200)});
 
 /* ---------- store catalog: bottles these retailers regularly carry ---------- */
 var STORE_INFO={costco:{l:"Costco",n:"Kirkland Signature wines rotate through the year. Champagne, Prosecco, Toscana and Sonoma Chardonnay are usually there year-round."},tj:{l:"Trader Joe's",n:"Many of these are Trader Joe's exclusives. Some states don't allow wine at Trader Joe's."},totalwine:{l:"Total Wine",n:"Bottles marked Winery Direct are Total Wine's own imports, so you won't find them elsewhere."},wholefoods:{l:"Whole Foods",n:"Strong on organic and biodynamic bottles. Six or more bottles usually gets 10% off."},any:{l:"Most wine shops",n:"Widely distributed bottles you'll find at most supermarkets and wine shops."}};
@@ -1036,7 +1121,7 @@ function filtered(){
   let list=source().slice();
   if(state.type!=="all")list=list.filter(w=>w.type===state.type||(state.type==="white"&&w.type==="green"));
   if(state.region)list=list.filter(w=>(w.region||"")===state.region.region&&(w.country||"")===state.region.country);
-  if(state.pairing)list=list.filter(w=>(w.pairings||[]).includes(state.pairing));
+  if(state.ctry)list=list.filter(w=>normTxt(w.country).trim()===normTxt(state.ctry).trim());
   if(state.themeKey)list=list.filter(w=>themeFor(w).key===state.themeKey);
   const q=state.q.trim().toLowerCase();
   if(q)list=list.filter(w=>[w.name,w.producer,w.grape,w.region,w.country,w.vintage,w.notes,w.boughtAt,(w.pairings||[]).join(" "),(w.critics||[]).map(c=>c.by).join(" ")].join(" ").toLowerCase().includes(q));
@@ -1052,7 +1137,7 @@ function filtered(){
 
 function renderJournal(){
   const all=source();
-  if(!all.length)return '<section class="welcome"><h2>'+esc(J.cur.name)+' is empty</h2><p>Log the bottles you open. Each one gets its region\'s colors and scenery.</p><button type="button" class="btn primary" data-addfirst>+ Add your first wine</button></section>';
+  if(!all.length)return '<section class="welcome"><div class="welcome-ic" aria-hidden="true">'+CAM_SVG+'</div><h2>'+esc(J.cur.name)+' is empty</h2><p>Snap a wine label and Cellar Book fills in the rest: the wine, grape, region and what to eat with it.</p><label class="btn primary big" for="welcomeCam">Snap a label</label><input id="welcomeCam" class="vh" type="file" accept="image/*" capture="environment" data-snapinput><p class="welcome-alt"><button type="button" class="link" data-addfirst>or type it in</button></p></section>';
   const list=filtered();
   const counts={};all.forEach(w=>{counts[w.type]=(counts[w.type]||0)+1;if(w.type==="green")counts.white=(counts.white||0)+1});
   const used=TYPES.filter(t=>counts[t.k]);
@@ -1067,7 +1152,7 @@ function renderJournal(){
     h+='<select class="sort" id="sort" aria-label="Sort"><option value="recent">Recent</option><option value="rating">My rating</option><option value="critic">Critic score</option><option value="vintage">Vintage</option></select></div>';
   }
   if(state.region)h+='<div class="active-filter">Region: '+esc(state.region.region||"Unspecified")+", "+esc(state.region.country||"")+'<button data-clear="region">Clear</button></div>';
-  if(state.pairing)h+='<div class="active-filter">Pairs with: '+esc(state.pairing)+'<button data-clear="pairing">Clear</button></div>';
+  if(state.ctry)h+='<div class="active-filter">'+esc((flag(state.ctry)+" "+state.ctry).trim())+'<button data-clear="ctry">Clear</button></div>';
   if(state.themeKey&&THEME_BY_KEY[state.themeKey])h+='<div class="active-filter">Region: '+esc(THEME_BY_KEY[state.themeKey].label)+'<button data-clear="themeKey">Clear</button></div>';
   if(!list.length)h+='<div class="empty">No wines match. Try another type or clear the search.</div>';
   else h+='<div class="list">'+list.map(cardHtml).join("")+"</div>";
@@ -1075,53 +1160,51 @@ function renderJournal(){
 }
 
 function cardHtml(w){
-  const c=bestCritic(w),t=themeFor(w);
-  const place=[w.region!==TYPE_LABEL[w.type]?w.region:"",w.country].filter(Boolean).join(", ");
-  return '<button class="card rcard" data-open="'+esc(w.id)+'" style="--rb:'+t.bg+';--rh:'+t.hbg+';--rk:'+t.hink+';--rs:'+t.star+'">'+
-    '<div class="card-band">'+ORN[t.orn](t)+'</div>'+
-    '<div class="card-main">'+thumb(w)+
+  const c=bestCritic(w);
+  return '<button class="card wcard" data-open="'+esc(w.id)+'">'+thumb(w)+
     '<div class="card-body"><h3>'+esc(w.name||"Untitled wine")+(w.vintage?' <span class="vin">'+esc(w.vintage)+"</span>":"")+"</h3>"+
-    '<div class="meta"><span class="dot '+esc(w.type||"red")+'" style="vertical-align:-1px;margin-right:6px"></span>'+esc([TYPE_LABEL[w.type],place].filter(Boolean).join(" · "))+"</div>"+
-    '<div class="row">'+stars(w.myRating)+(c?scoreBadge(c):"")+"</div>"+
-    "</div></div></button>";
+    (w.producer&&normTxt(w.producer)!==normTxt(w.name)?'<div class="meta prod">'+esc(w.producer)+"</div>":"")+
+    '<div class="meta"><span class="dot '+esc(w.type||"red")+'"></span>'+esc(TYPE_LABEL[w.type]||"")+(placeLine(w)?'<span class="sep">·</span>'+esc(placeLine(w)):"")+"</div>"+
+    (Number(w.myRating)||c?'<div class="row">'+(Number(w.myRating)?stars(w.myRating):"")+(c?scoreBadge(c):"")+"</div>":"")+
+    "</div></button>";
 }
 
 function renderRegions(){
   const all=source();
-  const byC={};
-  all.forEach(w=>{const c=w.country||"Unspecified";const r=w.region||"";(byC[c]=byC[c]||{});(byC[c][r]=byC[c][r]||[]).push(w)});
-  const countries=Object.keys(byC).sort((a,b)=>Object.values(byC[b]).flat().length-Object.values(byC[a]).flat().length);
   let h='<h2 class="section-title">Regions</h2>';
-  if(!all.length)return h+'<div class="empty">Your regions show up here, on a world map, once you add wines.</div>';
-  h+='<div class="globe-box" id="globeBox"></div>';
-  h+='<div class="groups">';
+  if(!all.length)return h+'<div class="empty">Snap a few labels and the places your wines come from show up here on a map.</div>';
+  h+='<div class="map-card"><div class="map-box" id="mapBox"><p class="map-loading">Loading map…</p></div><p class="map-hint" id="mapHint">Tap a pin to see those wines</p></div>';
+  const byC={};
+  all.forEach(w=>{const c=(w.country||"").trim()||"Country not set";(byC[c]=byC[c]||[]).push(w)});
+  const countries=Object.keys(byC).sort((a,b)=>byC[b].length-byC[a].length);
+  h+='<div class="clist">';
   countries.forEach(c=>{
-    const regs=byC[c];const total=Object.values(regs).flat().length;
-    const gt=themeFor({country:c==="Unspecified"?"":c,region:Object.keys(regs).length===1?Object.keys(regs)[0]:""});
-    h+='<section class="group"><div class="orn">'+ORN[gt.orn](gt)+'</div><h3 style="--g:'+gt.hbg+'">'+esc(c)+"<span>"+total+" wine"+(total>1?"s":"")+"</span></h3>";
-    Object.keys(regs).sort((a,b)=>regs[b].length-regs[a].length).forEach(r=>{
-      const ws=regs[r];const rated=ws.filter(w=>Number(w.myRating));
-      const types=[...new Set(ws.map(w=>w.type))];
-      h+='<button class="grow" data-region="'+esc(r)+'" data-country="'+esc(c==="Unspecified"?"":c)+'"><span class="swatch" aria-hidden="true" style="background:'+themeFor(ws[0]).hbg+'"></span><span class="name">'+esc(r||"Region not set")+'</span><span class="row">'+types.map(t=>'<span class="dot '+esc(t)+'" title="'+esc(TYPE_LABEL[t])+'"></span>').join("")+"</span>"+(rated.length?stars(Math.round(avg(rated.map(w=>Number(w.myRating)))*2)/2):"")+'<span class="count">'+ws.length+"</span></button>";
-    });
-    h+="</section>";
+    const ws=byC[c];const regs={};ws.forEach(w=>{const r=w.region&&normTxt(w.region)!==normTxt(c)?w.region:"";if(r)regs[r]=(regs[r]||0)+1});
+    const rnames=Object.keys(regs).sort((a,b)=>regs[b]-regs[a]);
+    const rated=ws.filter(w=>Number(w.myRating));
+    h+='<button type="button" class="crow2" data-ctry="'+esc(c==="Country not set"?"":c)+'"><span class="cflag" aria-hidden="true">'+(flag(c)||"🍷")+'</span><span class="ctext"><b>'+esc(c)+"</b>"+(rnames.length?"<small>"+esc(rnames.slice(0,4).join(", ")+(rnames.length>4?" +"+(rnames.length-4):""))+"</small>":"")+'</span>'+(rated.length?'<span class="cavg">'+avg(rated.map(w=>Number(w.myRating))).toFixed(1)+"★</span>":"")+'<span class="count">'+ws.length+"</span></button>";
   });
   h+="</div>";
   return h;
 }
 
+function wineScoreFor(w,food){return (foodScores(w)[food]||0)}
 function renderPairings(){
   const all=source();
-  const map={};all.forEach(w=>(w.pairings||[]).forEach(p=>(map[p]=map[p]||[]).push(w)));
-  const keys=Object.keys(map).sort((a,b)=>((map[b]||[]).length-(map[a]||[]).length)||PAIRINGS.indexOf(a)-PAIRINGS.indexOf(b));
-  let h=renderAsk()+'<h2 class="section-title">Your pairings</h2>';
-  if(!keys.length)return h+'<div class="empty">Tag a wine with what you ate (Pasta, Cheese, BBQ…) and your pairings show up here.</div>';
-  h+='<div class="pair-grid">';
-  keys.forEach(k=>{const ws=map[k]||[];const types=[...new Set(ws.map(w=>w.type))];
-    h+='<button class="ptile" data-pairing="'+esc(k)+'"'+""+'><b>'+esc(k)+"</b><span>"+ws.length+" wine"+(ws.length>1?"s":"")+'</span><span class="dots">'+types.map(t=>'<span class="dot '+esc(t)+'"></span>').join("")+"</span></button>"});
-  h+="</div>";
-  return h;
+  let h='<h2 class="section-title">Pairings</h2><p class="lead">What are you eating tonight?</p>';
+  h+='<div class="foodgrid" role="group" aria-label="Pick a food">'+FOODS.map(f=>'<button type="button" class="food" data-food="'+f.k+'" aria-pressed="'+(state.food===f.k)+'"><span class="fe" aria-hidden="true">'+f.e+"</span><span>"+esc(f.l)+"</span></button>").join("")+"</div>";
+  if(state.food){
+    const f=FOOD_BY[state.food];
+    const mine=all.map(w=>({w,s:wineScoreFor(w,f.k)})).filter(x=>x.s>=1.6).sort((a,b)=>(b.s-a.s)||((Number(b.w.myRating)||0)-(Number(a.w.myRating)||0))).slice(0,6);
+    h+='<section class="pres" id="pres"><h3 class="h4">From your journal</h3>';
+    h+=mine.length?'<div class="list">'+mine.map(x=>cardHtml(x.w)).join("")+"</div>":'<p class="meta">Nothing in your journal is a classic match for '+esc(f.l.toLowerCase())+" yet. Here are some to try.</p>";
+    const buy=CATALOG.map(c=>({c,s:wineScoreFor(c,f.k)})).filter(x=>x.s>=1.6).sort((a,b)=>b.s-a.s).slice(0,4);
+    if(buy.length){h+='<h3 class="h4">Good bottles to buy</h3><div class="shop-list">'+buy.map(x=>shopItem(x.c)).join("")+"</div>"}
+    h+="</section>";
+  }
+  return h+renderAsk();
 }
+function shopItem(c){return '<article class="sitem"><div class="sbody"><div class="skick">'+esc(STORE_INFO[c.s].l)+'</div><h4>'+esc(c.name)+'</h4><div class="meta"><span class="dot '+esc(c.type)+'"></span>'+esc([TYPE_LABEL[c.type],c.grape].filter(Boolean).join(" · "))+'<span class="sep">·</span>'+esc(placeLine(c))+'</div><p class="snote">'+esc(c.note)+'</p><div class="sfoot"><span class="sprice">'+esc(c.price)+'</span><button type="button" class="sadd2" data-shopadd="'+c.id+'" aria-label="Add '+esc(c.name)+' to my journal">+ Add</button></div></div></article>'}
 
 function bindView(){
   document.querySelectorAll("[data-type]").forEach(b=>b.onclick=()=>{state.type=b.dataset.type;render()});
@@ -1130,12 +1213,13 @@ function bindView(){
   document.querySelectorAll("[data-clear]").forEach(b=>b.onclick=()=>{state[b.dataset.clear]=null;render()});
   document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openDetail(b.dataset.open));
   document.querySelectorAll("[data-addfirst]").forEach(b=>b.onclick=()=>openForm(null));
-  document.querySelectorAll("[data-region]").forEach(b=>b.onclick=()=>{state.region={region:b.dataset.region,country:b.dataset.country};state.pairing=null;state.type="all";state.q="";go("journal")});
-  document.querySelectorAll("[data-pairing]").forEach(b=>b.onclick=()=>{state.pairing=b.dataset.pairing;state.region=null;state.type="all";state.q="";state.sort="rating";go("journal")});
+  document.querySelectorAll("[data-snapinput]").forEach(i=>i.onchange=()=>{const f=i.files&&i.files[0];i.value="";if(f)snapFile(f)});
+  document.querySelectorAll("[data-ctry]").forEach(b=>b.onclick=()=>{state.ctry=b.dataset.ctry||null;state.region=null;state.themeKey=null;state.type="all";state.q="";go("journal")});
+  document.querySelectorAll("[data-food]").forEach(b=>b.onclick=()=>{state.food=state.food===b.dataset.food?null:b.dataset.food;render();const r=$("#pres");if(r)r.scrollIntoView({behavior:"smooth",block:"start"})});
 }
 function go(v){state.view=v;render();window.scrollTo(0,0)}
-document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{if(b.dataset.nav==="journal"&&state.view==="journal"){state.region=null;state.pairing=null;state.themeKey=null}go(b.dataset.nav)});
-$("#addBtn").onclick=()=>openForm(null);
+document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{if(b.dataset.nav==="journal"&&state.view==="journal"){state.region=null;state.ctry=null;state.themeKey=null}go(b.dataset.nav)});
+$("#addBtn").onclick=openAdd;
 $("#sync").onclick=openDataSheet;
 $("#jPick").onclick=openJournals;
 $("#jShare").onclick=openShare;
@@ -1259,59 +1343,123 @@ function find(id){return source().find(w=>w.id===id)}
 
 function openDetail(id){
   const w=find(id);if(!w)return;
-  const where=[w.region,w.country].filter(Boolean).join(", ");
   const th=themeFor(w);
+  const where=placeLine(w);
   let h='<div class="th-band">'+ORN[th.orn](th)+'</div><div class="th-top"><div><div class="th-label"><i></i>'+esc(th.label)+'</div><h2 id="sheetTitle">'+esc(w.name||"Untitled wine")+'</h2>'+((w.producer||where)?'<div class="th-sub">'+esc([w.producer,where].filter(Boolean).join(" · "))+"</div>":"")+'</div><div class="dglass" id="dglass" title="Drag to spin"></div><button class="x" aria-label="Close">×</button></div><div class="th-body">';
-  h+='<div class="detail-hero">'+thumb(w)+'<div class="card-body"><div class="row"><span class="dot '+esc(w.type)+'"></span><b>'+esc(TYPE_LABEL[w.type]||"")+"</b>"+(w.vintage?" · "+esc(w.vintage):"")+"</div>"+'<div style="font-size:22px">'+stars(w.myRating)+'</div><div class="meta">Your rating: '+(Number(w.myRating)?w.myRating+" / 5":"not rated")+"</div>"+(w.buyAgain?'<span class="buy">✓ Would buy again</span>':"")+"</div></div>";
-  h+='<dl class="kv">'+(w.producer?"<dt>Producer</dt><dd>"+esc(w.producer)+"</dd>":"")+(w.grape?"<dt>Grape</dt><dd>"+esc(w.grape)+"</dd>":"")+(where?"<dt>Region</dt><dd>"+esc(where)+"</dd>":"")+(w.boughtAt?"<dt>Bought at</dt><dd>"+esc(w.boughtAt)+"</dd>":"")+(w.price?"<dt>Price</dt><dd>$"+esc(w.price)+"</dd>":"")+(w.tasted?"<dt>Tasted</dt><dd>"+esc(fmtDate(w.tasted))+"</dd>":"")+"</dl>";
-  const cs=(w.critics||[]).filter(c=>c.score);
-  h+='<div class="h4">Critic scores</div>'+(cs.length?'<div class="critics">'+cs.map(c=>'<div class="critic"><span>'+esc(c.by||"Critic")+"</span><b>"+esc(c.score)+" / "+esc(c.scale||100)+"</b></div>").join("")+"</div>":'<p class="meta">Not reviewed, or no scores added.</p>');
-  h+='<div class="h4">Pairs well with</div>'+((w.pairings||[]).length?'<div class="row">'+w.pairings.map(p=>'<span class="pair">'+esc(p)+"</span>").join("")+"</div>":'<p class="meta">No pairings added.</p>');
+  h+='<div class="detail-hero">'+(w.photo?'<img class="dphoto" src="'+esc(w.photo)+'" alt="Label photo">':thumb(w))+'<div class="card-body"><div class="row"><span class="dot '+esc(w.type)+'"></span><b>'+esc(TYPE_LABEL[w.type]||"")+"</b>"+(w.vintage?" · "+esc(w.vintage):"")+"</div>"+'<div style="font-size:22px">'+stars(w.myRating)+'</div><div class="meta">'+(Number(w.myRating)?"Your rating: "+w.myRating+" / 5":"Not rated yet")+"</div>"+(w.buyAgain?'<span class="buy">✓ Would buy again</span>':"")+"</div></div>";
+  h+='<div class="h4">Goes well with</div>'+pairChips(w);
   if(w.notes)h+='<div class="h4">Tasting notes</div><div class="notes">'+esc(w.notes)+"</div>";
-  else h+='<div class="actions" style="margin-top:18px"><button class="btn danger" id="delBtn">Delete</button><button class="btn primary" id="editBtn">Edit</button></div><div id="confirmBox"></div>';
+  const dl=(w.grape?"<dt>Grape</dt><dd>"+esc(w.grape)+"</dd>":"")+(w.boughtAt?"<dt>Bought at</dt><dd>"+esc(w.boughtAt)+"</dd>":"")+(w.price?"<dt>Price</dt><dd>$"+esc(w.price)+"</dd>":"")+(w.tasted?"<dt>Tasted</dt><dd>"+esc(fmtDate(w.tasted))+"</dd>":"");
+  if(dl)h+='<dl class="kv">'+dl+"</dl>";
+  const cs=(w.critics||[]).filter(c=>c.score);
+  if(cs.length)h+='<div class="h4">Critic scores</div><div class="critics">'+cs.map(c=>'<div class="critic"><span>'+esc(c.by||"Critic")+"</span><b>"+esc(c.score)+" / "+esc(c.scale||100)+"</b></div>").join("")+"</div>";
+  h+='<div class="actions" style="margin-top:22px"><button class="btn danger" id="delBtn">Delete</button><button class="btn primary" id="editBtn">Edit</button></div><div id="confirmBox"></div>';
   h+="</div>";
   openSheet(h,th);
   DG=createGlass($("#dglass"),{w:84,h:120,drag:true,light:true});if(DG)DG.set(w.type||"red");
-  if(!w.example){
-    $("#editBtn").onclick=()=>openForm(w);
-    $("#delBtn").onclick=()=>{$("#confirmBox").innerHTML='<div class="confirm"><b>Delete “'+esc(w.name)+'” from your journal?</b><div class="actions"><button class="btn ghost" id="cNo">Keep it</button><button class="btn danger" id="cYes">Delete</button></div></div>';$("#cNo").onclick=()=>$("#confirmBox").innerHTML="";$("#cYes").onclick=()=>{deleteWine(w.id);closeSheet();toast("Wine deleted")}};
-  }
+  $("#editBtn").onclick=()=>openForm(w);
+  $("#delBtn").onclick=()=>{$("#confirmBox").innerHTML='<div class="confirm"><b>Delete “'+esc(w.name)+'” from your journal?</b><div class="actions"><button class="btn ghost" id="cNo">Keep it</button><button class="btn danger" id="cYes">Delete</button></div></div>';$("#cNo").onclick=()=>$("#confirmBox").innerHTML="";$("#cYes").onclick=()=>{deleteWine(w.id);closeSheet();toast("Wine deleted")}};
 }
 function fmtDate(d){try{return new Date(d+"T12:00:00").toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"})}catch(e){return d}}
 
-function openForm(w,draft){
+/* ---------- adding a wine: snap the label first ---------- */
+var CAM_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></svg>';
+function openAdd(){
+  let h='<div class="sheet-head"><h2 id="sheetTitle">Add a wine</h2><button class="x" aria-label="Close">×</button></div>';
+  h+='<label class="snap" for="snapCam"><span class="snap-ic" aria-hidden="true">'+CAM_SVG+'</span><span class="snap-txt"><b>Snap the label</b><small>Point at the front label. We fill in the rest.</small></span></label><input id="snapCam" class="vh" type="file" accept="image/*" capture="environment" data-snapinput>';
+  h+='<div class="snap-alt"><label class="btn ghost" for="snapLib">Choose a photo</label><input id="snapLib" class="vh" type="file" accept="image/*" data-snapinput><button type="button" class="btn ghost" id="snapType">Type it in</button></div>';
+  openSheet(h);
+  document.querySelectorAll("#sheet [data-snapinput]").forEach(i=>i.onchange=()=>{const f=i.files&&i.files[0];if(f)snapFile(f)});
+  $("#snapType").onclick=()=>openForm(null);
+}
+function snapFile(file){
+  const small=shrink(file,420,.72),big=shrink(file,1100,.8);
+  small.then(photo=>{openForm(null,{photo},{scan:big.then(readLabel)})}).catch(()=>{toast("Couldn't open that photo. Try another.")});
+}
+async function readLabel(image){
+  if(!SHARE_API)throw new Error("Label reading isn't switched on here. Type in the name and we'll do the rest.");
+  if(navigator.onLine===false)throw new Error("You're offline, so the label can't be read. Type in the name, or try again later.");
+  let r;
+  try{r=await fetch(SHARE_API+"/api/label",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({image})})}
+  catch(e){throw new Error("Couldn't reach the label reader. Check your connection and try again.")}
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error||"Couldn't read that label.");
+  if(j.isWine===false)throw new Error("That doesn't look like a wine label. Try again with the label filling the photo.");
+  return j;
+}
+
+function openForm(w,draft,opts){
+  opts=opts||{};
   const isNew=!w;
   const d=w?JSON.parse(JSON.stringify(w)):Object.assign({type:"red",myRating:0,critics:[],pairings:[],tasted:new Date().toISOString().slice(0,10)},draft||{});
-  const f={type:d.type||"red",rating:Number(d.myRating)||0,critics:(d.critics||[]).slice(),pairings:new Set(d.pairings||[]),photo:d.photo||""};
+  const f={type:d.type||"red",rating:Number(d.myRating)||0,critics:(d.critics||[]).slice(),pairings:(d.pairings||[]).slice(),photo:d.photo||"",touched:new Set()};
   const countries=[...new Set(state.wines.map(x=>x.country).filter(Boolean).concat(["France","Italy","Spain","Portugal","Greece","Germany","Austria","USA","Argentina","Chile","Australia","New Zealand","South Africa"]))];
   const regions=[...new Set(state.wines.map(x=>x.region).filter(Boolean))];
   const grapes=[...new Set(state.wines.map(x=>x.grape).filter(Boolean))];
-  let h='<div class="sheet-head"><h2 id="sheetTitle">'+(isNew?"Add a wine":"Edit wine")+'</h2><button class="x" type="button" aria-label="Close">×</button></div>';
+  const shops=[...new Set(state.wines.map(x=>x.boughtAt).filter(Boolean).concat(["Costco","Trader Joe's","Whole Foods","Total Wine","Wegmans","Local wine shop","Restaurant","Gift"]))];
+  let h='<div class="sheet-head"><h2 id="sheetTitle">'+(isNew?(opts.scan?"New wine":"Add a wine"):"Edit wine")+'</h2><button class="x" type="button" aria-label="Close">×</button></div>';
   h+='<form id="wf" novalidate>';
+  h+='<div class="fphoto" id="fPhotoBox"></div>';
   h+='<div class="f"><label for="fName">Wine name</label><input id="fName" required placeholder="e.g. Château Musar Rouge" value="'+esc(d.name)+'"></div>';
-  h+='<div class="f"><span class="flabel">Type</span><div class="types" id="fTypes">'+TYPES.map(t=>'<button type="button" class="chip" data-t="'+t.k+'" aria-pressed="'+(f.type===t.k)+'"><span class="dot '+t.k+'"></span>'+t.l+"</button>").join("")+"</div></div>";
-  h+='<div class="grid2"><div class="f"><label for="fProducer">Producer</label><input id="fProducer" value="'+esc(d.producer)+'"></div><div class="f"><label for="fVintage">Vintage</label><input id="fVintage" inputmode="numeric" placeholder="2021 or NV" value="'+esc(d.vintage)+'"></div></div>';
-  h+='<div class="grid2"><div class="f"><label for="fCountry">Country</label><input id="fCountry" list="dlCountry" value="'+esc(d.country)+'"></div><div class="f"><label for="fRegion">Region</label><input id="fRegion" list="dlRegion" placeholder="e.g. Rioja, Napa Valley" value="'+esc(d.region)+'"></div></div>';
-  h+='<datalist id="dlCountry">'+countries.map(c=>'<option value="'+esc(c)+'">').join("")+'</datalist><datalist id="dlRegion">'+regions.map(c=>'<option value="'+esc(c)+'">').join("")+'</datalist><datalist id="dlGrape">'+grapes.map(c=>'<option value="'+esc(c)+'">').join("")+"</datalist>";
-  h+='<div class="f"><label for="fGrape">Grape(s)</label><input id="fGrape" list="dlGrape" placeholder="e.g. Tempranillo" value="'+esc(d.grape)+'"></div>';
-  h+='<div class="f"><label for="fTheme">Page theme</label><select id="fTheme"><option value="auto">Automatic, from the region</option>'+THEMES.map(t=>'<option value="'+t.key+'"'+(d.theme===t.key?" selected":"")+'>'+esc(t.label)+"</option>").join("")+'</select><span class="theme-pill" id="fThemeHint"></span></div>';
+  h+='<div class="grid2 keep pv"><div class="f"><label for="fProducer">Producer</label><input id="fProducer" value="'+esc(d.producer)+'"></div><div class="f"><label for="fVintage">Vintage</label><input id="fVintage" inputmode="numeric" placeholder="2021" value="'+esc(d.vintage)+'"></div></div>';
+  h+='<div class="f"><span class="flabel">Type</span><div class="chips ftypes" id="fTypes">'+TYPES.map(t=>'<button type="button" class="chip" data-t="'+t.k+'" aria-pressed="'+(f.type===t.k)+'"><span class="dot '+t.k+'"></span>'+t.l+"</button>").join("")+"</div></div>";
+  h+='<div class="grid2 keep"><div class="f"><label for="fRegion">Region</label><input id="fRegion" list="dlRegion" placeholder="e.g. Rioja" value="'+esc(d.region)+'"></div><div class="f"><label for="fCountry">Country</label><input id="fCountry" list="dlCountry" value="'+esc(d.country)+'"></div></div>';
+  h+='<div class="f"><label for="fGrape">Grape</label><input id="fGrape" list="dlGrape" placeholder="e.g. Tempranillo" value="'+esc(d.grape)+'"></div>';
+  h+='<datalist id="dlCountry">'+countries.map(c=>'<option value="'+esc(c)+'">').join("")+'</datalist><datalist id="dlRegion">'+regions.map(c=>'<option value="'+esc(c)+'">').join("")+'</datalist><datalist id="dlGrape">'+grapes.map(c=>'<option value="'+esc(c)+'">').join("")+'</datalist><datalist id="dlBought">'+shops.map(x=>'<option value="'+esc(x)+'">').join("")+'</datalist><datalist id="dlCritic">'+CRITICS.map(c=>'<option value="'+esc(c)+'">').join("")+"</datalist>";
   h+='<div class="f"><span class="flabel">Your rating</span><div class="star-input"><div class="si" id="fStars" role="group" aria-label="Your rating, tap twice for a half star"></div><output id="fRatingOut"></output><button type="button" class="link" id="fClearRating">Clear</button></div></div>';
-  h+='<div class="f"><span class="flabel">Critic scores</span><div id="fCritics" style="display:flex;flex-direction:column;gap:6px"></div><button type="button" class="link" id="fAddCritic">+ Add a critic score</button><datalist id="dlCritic">'+CRITICS.map(c=>'<option value="'+esc(c)+'">').join("")+"</datalist></div>";
-  h+='<div class="f"><span class="flabel">Pairs well with</span><div class="pchips" id="fPairs"></div><div style="display:flex;gap:6px;margin-top:4px"><input id="fPairNew" placeholder="Add your own, e.g. Moussaka" style="border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;flex:1"><button type="button" class="btn ghost" id="fPairAdd" style="padding:8px 14px">Add</button></div></div>';
-  h+='<div class="f"><label for="fNotes">Tasting notes</label><textarea id="fNotes" rows="3" placeholder="Aromas, taste, who you drank it with…">'+esc(d.notes)+"</textarea></div>";
-  const shops=[...new Set(state.wines.map(x=>x.boughtAt).filter(Boolean).concat(["Costco","Trader Joe's","Whole Foods","Total Wine","Wegmans","Safeway","Local wine shop","Restaurant","Gift"]))];
-  h+='<div class="f"><label for="fBought">Bought at</label><input id="fBought" list="dlBought" placeholder="e.g. Costco DC" value="'+esc(d.boughtAt)+'"><datalist id="dlBought">'+shops.map(x=>'<option value="'+esc(x)+'">').join("")+'</datalist></div>';
-  h+='<div class="grid2"><div class="f"><label for="fPrice">Price ($)</label><input id="fPrice" inputmode="decimal" value="'+esc(d.price)+'"></div><div class="f"><label for="fTasted">Date tasted</label><input id="fTasted" type="date" value="'+esc(d.tasted)+'"></div></div>';
-  h+='<div class="f"><span class="flabel">Label photo</span><div class="photo-pick"><span id="fPhotoPrev"></span><label class="btn ghost" for="fPhoto" style="cursor:pointer">Choose photo</label><input id="fPhoto" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"><button type="button" class="link" id="fPhotoClear">Remove</button></div></div>';
+  h+='<div class="f"><span class="flabel">Goes well with</span><div id="fPairs"></div></div>';
+  h+='<div class="f"><label for="fNotes">Notes</label><textarea id="fNotes" rows="2" placeholder="What you liked, who you shared it with…">'+esc(d.notes)+"</textarea></div>";
+  h+='<details class="more fmore"'+(d.price||d.boughtAt||(d.critics||[]).length?" open":"")+'><summary>More details</summary>';
+  h+='<div class="grid2"><div class="f"><label for="fBought">Bought at</label><input id="fBought" list="dlBought" placeholder="e.g. Costco" value="'+esc(d.boughtAt)+'"></div><div class="f"><label for="fPrice">Price ($)</label><input id="fPrice" inputmode="decimal" value="'+esc(d.price)+'"></div></div>';
+  h+='<div class="f"><label for="fTasted">Date tasted</label><input id="fTasted" type="date" value="'+esc(d.tasted)+'"></div>';
+  h+='<div class="f"><span class="flabel">Critic scores</span><div id="fCritics" style="display:flex;flex-direction:column;gap:6px"></div><button type="button" class="link" id="fAddCritic">+ Add a critic score</button></div>';
   h+='<label class="check"><input type="checkbox" id="fBuy"'+(d.buyAgain?" checked":"")+'> I would buy this again</label>';
-  h+='<div id="fErr" class="err"></div><div class="actions"><button type="button" class="btn ghost" id="fCancel">Cancel</button><button type="submit" class="btn primary">'+(isNew?"Save to journal":"Save changes")+"</button></div></form>";
+  h+='<div class="f"><label for="fTheme">Page style</label><select id="fTheme"><option value="auto">Automatic, from the region</option>'+THEMES.map(t=>'<option value="'+t.key+'"'+(d.theme===t.key?" selected":"")+'>'+esc(t.label)+"</option>").join("")+"</select></div>";
+  h+="</details>";
+  h+='<div id="fErr" class="err" role="alert"></div><div class="actions"><button type="button" class="btn ghost" id="fCancel">Cancel</button><button type="submit" class="btn primary">'+(isNew?"Save wine":"Save changes")+"</button></div></form>";
   openSheet(h);
 
-  $("#fTypes").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;f.type=b.dataset.t;document.querySelectorAll("#fTypes [data-t]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.t===f.type))};
+  // photo + what the label reader is doing
+  let scanState=opts.scan?"reading":"",scanMsg="";
+  function drawPhoto(){
+    const box=$("#fPhotoBox");if(!box)return;
+    if(!f.photo){box.className="fphoto none";box.innerHTML='<label class="fph-add" for="fPhoto">'+CAM_SVG+'<span>Add a label photo</span></label><input id="fPhoto" class="vh" type="file" accept="image/*" capture="environment">';}
+    else{
+      box.className="fphoto";
+      const status=scanState==="reading"?'<div class="scan reading" role="status"><span class="spin" aria-hidden="true"></span>Reading the label…</div>'
+        :scanState==="done"?'<div class="scan ok" role="status">✓ Filled in from the label. Check it looks right.</div>'
+        :scanState==="fail"?'<div class="scan fail" role="status">'+esc(scanMsg)+"</div>":"";
+      box.innerHTML='<img src="'+esc(f.photo)+'" alt="Label photo"><div class="fph-side">'+status+'<div class="fph-btns"><label class="link" for="fPhoto">Retake</label><input id="fPhoto" class="vh" type="file" accept="image/*" capture="environment"><button type="button" class="link" id="fPhotoClear">Remove</button></div></div>';
+      $("#fPhotoClear").onclick=()=>{f.photo="";scanState="";drawPhoto()};
+    }
+    $("#fPhoto").onchange=e=>{const file=e.target.files&&e.target.files[0];if(!file)return;
+      shrink(file,420,.72).then(u=>{f.photo=u;drawPhoto();if(isNew)runScan(shrink(file,1100,.8).then(readLabel))}).catch(()=>toast("Couldn't read that photo"))};
+  }
+  function runScan(p){
+    scanState="reading";drawPhoto();
+    p.then(r=>{
+      if(!$("#wf"))return;
+      const put=(id,v)=>{const el=$("#"+id);if(el&&v&&!f.touched.has(id)&&!el.value.trim())el.value=v};
+      put("fName",r.name||r.producer);put("fProducer",r.name?r.producer:"");put("fVintage",r.vintage);put("fRegion",r.region);put("fCountry",r.country);put("fGrape",r.grape);
+      if(r.type&&TYPE_LABEL[r.type]&&!f.touched.has("type"))setType(r.type);
+      if(Array.isArray(r.pairings)&&r.pairings.length)f.pairings=r.pairings.slice(0,5);
+      scanState="done";drawPhoto();drawPairs();
+    }).catch(e=>{if(!$("#wf"))return;scanState="fail";scanMsg=(e&&e.message)||"Couldn't read that label.";drawPhoto();const n=$("#fName");if(n&&!n.value)n.focus()});
+  }
+  ["fName","fProducer","fVintage","fRegion","fCountry","fGrape"].forEach(id=>$("#"+id).addEventListener("input",()=>{f.touched.add(id);if(id==="fGrape"||id==="fRegion"||id==="fName")drawPairs()}));
+
+  function setType(t){f.type=t;document.querySelectorAll("#fTypes [data-t]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.t===f.type));drawPairs()}
+  $("#fTypes").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;f.touched.add("type");setType(b.dataset.t)};
+  { const on=$('#fTypes [aria-pressed="true"]');if(on)setTimeout(()=>{try{on.scrollIntoView({block:"nearest",inline:"center"})}catch(_){}},60) }
+
   function drawStars(){const el=$("#fStars");let s="";for(let i=1;i<=5;i++){const cls=f.rating>=i?"on":(f.rating>=i-.5?"half":"");s+='<button type="button" class="'+cls+'" data-s="'+i+'" aria-label="'+i+' stars">★</button>'}el.innerHTML=s;$("#fRatingOut").textContent=f.rating?f.rating:"–"}
   $("#fStars").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;const i=Number(b.dataset.s);f.rating=f.rating===i?i-.5:i;drawStars()};
   $("#fClearRating").onclick=()=>{f.rating=0;drawStars()};
   drawStars();
+
+  // Pairings are worked out for you: dishes read off the label, or matched to the grape and style.
+  function drawPairs(){const el=$("#fPairs");if(!el)return;const probe={type:f.type,grape:$("#fGrape").value,region:$("#fRegion").value,name:$("#fName").value,pairings:f.pairings};el.innerHTML=pairChips(probe)+(f.pairings.length>=3?"":'<p class="meta auto">Suggested from the grape and style.</p>')}
+  drawPairs();
 
   function drawCritics(){
     $("#fCritics").innerHTML=f.critics.map((c,i)=>'<div class="crow"><input list="dlCritic" aria-label="Critic or publication" placeholder="Critic" data-ci="'+i+'" data-k="by" value="'+esc(c.by)+'"><input type="number" aria-label="Score" placeholder="Score" data-ci="'+i+'" data-k="score" value="'+esc(c.score)+'"><select aria-label="Scale" data-ci="'+i+'" data-k="scale"><option value="100"'+(c.scale!=20&&c.scale!=5?" selected":"")+'>/100</option><option value="20"'+(c.scale==20?" selected":"")+'>/20</option><option value="5"'+(c.scale==5?" selected":"")+'>/5</option></select><button type="button" class="del" data-cdel="'+i+'" aria-label="Remove score">×</button></div>').join("");
@@ -1322,25 +1470,13 @@ function openForm(w,draft){
   $("#fAddCritic").onclick=()=>{f.critics.push({by:"",score:"",scale:100});drawCritics();const ins=document.querySelectorAll('#fCritics input[data-k="by"]');ins[ins.length-1].focus()};
   drawCritics();
 
-  function drawPairs(){const all=[...new Set(PAIRINGS.concat([...f.pairings]))];$("#fPairs").innerHTML=all.map(p=>'<button type="button" class="pchip" data-p="'+esc(p)+'" aria-pressed="'+f.pairings.has(p)+'">'+esc(p)+"</button>").join("")}
-  $("#fPairs").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;const p=b.dataset.p;f.pairings.has(p)?f.pairings.delete(p):f.pairings.add(p);b.setAttribute("aria-pressed",f.pairings.has(p))};
-  const addPair=()=>{const v=$("#fPairNew").value.trim();if(!v)return;f.pairings.add(v.charAt(0).toUpperCase()+v.slice(1));$("#fPairNew").value="";drawPairs()};
-  $("#fPairAdd").onclick=addPair;
-  $("#fPairNew").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();addPair()}};
-  drawPairs();
-
-  function drawPhoto(){$("#fPhotoPrev").innerHTML=f.photo?'<img src="'+esc(f.photo)+'" alt="Label photo">':"";$("#fPhotoClear").style.display=f.photo?"":"none"}
-  $("#fPhoto").onchange=e=>{const file=e.target.files&&e.target.files[0];if(!file)return;shrink(file).then(u=>{f.photo=u;drawPhoto()}).catch(()=>toast("Couldn't read that photo"))};
-  $("#fPhotoClear").onclick=()=>{f.photo="";drawPhoto()};
   drawPhoto();
-
-  function themeHint(){const sel=$("#fTheme").value;const t=sel==="auto"?(autoTheme({region:$("#fRegion").value,country:$("#fCountry").value,name:$("#fName").value})||DEFAULT_THEME):THEME_BY_KEY[sel];$("#fThemeHint").innerHTML='<span class="swatch" style="background:'+t.hbg+'"></span>'+(sel==="auto"?"Will look like: ":"")+esc(t.label)}
-  ["#fTheme","#fRegion","#fCountry","#fName"].forEach(s=>$(s).addEventListener("input",themeHint));$("#fTheme").addEventListener("change",themeHint);
-  themeHint();
+  if(opts.scan)runScan(opts.scan);
   $("#fCancel").onclick=closeSheet;
   $("#wf").onsubmit=e=>{
     e.preventDefault();
-    const name=$("#fName").value.trim();
+    let name=$("#fName").value.trim();
+    if(!name&&scanState==="reading"){$("#fErr").textContent="Still reading the label. One moment…";return}
     if(!name){$("#fErr").textContent="Give the wine a name so you can find it later.";$("#fName").focus();return}
     const wine={
       id:w?w.id:newId(),name,type:f.type,
@@ -1348,20 +1484,21 @@ function openForm(w,draft){
       country:$("#fCountry").value.trim(),region:$("#fRegion").value.trim(),grape:$("#fGrape").value.trim(),
       myRating:f.rating,
       critics:f.critics.filter(c=>(c.by||"").trim()||Number(c.score)).map(c=>({by:(c.by||"").trim(),score:Number(c.score)||0,scale:Number(c.scale)||100})),
-      pairings:[...f.pairings],notes:$("#fNotes").value.trim(),price:$("#fPrice").value.trim(),boughtAt:$("#fBought").value.trim(),tasted:$("#fTasted").value,
+      pairings:f.pairings,notes:$("#fNotes").value.trim(),price:$("#fPrice").value.trim(),boughtAt:$("#fBought").value.trim(),tasted:$("#fTasted").value,
       buyAgain:$("#fBuy").checked,theme:$("#fTheme").value==="auto"?"":$("#fTheme").value,photo:f.photo,createdAt:w?(w.createdAt||Date.now()):Date.now()
     };
     saveWine(wine);closeSheet();toast(isNew?"Added to your journal":"Changes saved");
   };
 }
 
-function shrink(file){
+function shrink(file,max,q){
+  max=max||420;q=q||.72;
   return new Promise((res,rej)=>{
     const r=new FileReader();r.onerror=rej;
     r.onload=()=>{const img=new Image();img.onerror=rej;img.onload=()=>{
-      const max=420,sc=Math.min(1,max/Math.max(img.width,img.height));
+      const sc=Math.min(1,max/Math.max(img.width,img.height));
       const c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
-      c.getContext("2d").drawImage(img,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.72));
+      const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",q));
     };img.src=r.result};
     r.readAsDataURL(file);
   });
